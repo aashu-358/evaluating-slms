@@ -1,0 +1,23 @@
+# Environment
+.env
+.env.local
+.venv/
+venv/
+__pycache__/
+
+# IDE
+.vscode/
+.idea/
+*.pyc
+*.pyo
+
+# Logs and Results (examples)
+logs/*.log
+logs/*.out
+logs/*.err
+
+# Cache
+.cache/
+*.egg-info/
+dist/
+build/

@@ -1,0 +1,51 @@
+# =============================================================================
+# SLM Benchmark — Python Dependencies
+# =============================================================================
+# Target: Python 3.10+, CUDA 12.x (driver ≥ 12.4)
+#
+# Install with:
+#   pip install -r requirements.txt
+#
+# For a specific CUDA version, install torch first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+#   pip install -r requirements.txt
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# PyTorch (install FIRST — other packages depend on it)
+# ---------------------------------------------------------------------------
+# Requires torch ≥ 2.4.0 for compatibility with transformers ≥ 5.x.
+# The default pip install pulls the latest stable torch with CUDA support.
+# To match your cluster's CUDA version, use --index-url:
+#
+#   CUDA 12.4:  pip install torch --index-url https://download.pytorch.org/whl/cu124
+#   CUDA 12.6:  pip install torch --index-url https://download.pytorch.org/whl/cu126
+#   CPU only:   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.4.0
+
+# ---------------------------------------------------------------------------
+# Core evaluation framework
+# ---------------------------------------------------------------------------
+lm-eval>=0.4.8
+transformers>=5.5.0
+accelerate>=1.0.0
+datasets>=2.14.0
+
+# ---------------------------------------------------------------------------
+# Hugging Face ecosystem
+# ---------------------------------------------------------------------------
+huggingface_hub>=0.25.0
+safetensors>=0.4.0
+tokenizers>=0.20.0
+
+# ---------------------------------------------------------------------------
+# Utilities
+# ---------------------------------------------------------------------------
+python-dotenv
+numpy>=1.24.0,<3
+
+# ---------------------------------------------------------------------------
+# Optional: for BitsAndBytes quantisation (4-bit / 8-bit inference)
+# Uncomment if you need to run large models on limited VRAM:
+# bitsandbytes>=0.43.0
+# ---------------------------------------------------------------------------
